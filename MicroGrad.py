@@ -118,4 +118,3 @@ class Value:
         l=list(reversed(getfull(self)))
         for i in l:
             i.backfn()
-        print("Done")
