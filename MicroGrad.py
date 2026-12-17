@@ -67,6 +67,13 @@ class Value:
         e2x = (2 * self).exp()
         return (e2x - 1) / (e2x + 1)
     
+    def ReLU(self):
+        out=Value(max(0,self.data),[self],"ReLU")
+        def fn():
+            self.grad+=1 * out.grad if out.data>0 else 0
+        out.backfn=fn
+        return out
+    
     def __mul__(self, other):
         other=other if isinstance(other,Value) else Value(other)
         out=Value(self.data*other.data,[self,other],"multiply")
