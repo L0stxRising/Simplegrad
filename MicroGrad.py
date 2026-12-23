@@ -54,6 +54,15 @@ class Value:
         out.backfn=fn
         return out
     
+    def log(self):
+        val = max(self.data, 1e-12)
+        out = Value(math.log(val), [self], "log")
+        def fn():
+            self.grad += (1.0 / val) * out.grad
+        out.backfn = fn
+        return out
+
+    
     def __add__(self, other):
         other=other if isinstance(other,Value) else Value(other)
         out=Value(self.data+other.data,[self,other],"add")
