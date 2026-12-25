@@ -19,7 +19,6 @@ class Value:
     def __init__(self,data,parents=(),op=None):
         self.data=data
         self.parents=parents
-        self.op=op
         self.grad=0
         self.backfn=lambda : None
     def info(self):
@@ -80,6 +79,13 @@ class Value:
         out=Value(max(0,self.data),[self],"ReLU")
         def fn():
             self.grad+=1 * out.grad if out.data>0 else 0
+        out.backfn=fn
+        return out
+    
+    def LeakyReLU(self,alpha=0.01):
+        out=Value(alpha*self.data if self.data<0 else self.data,[self],"LeakyReLU")
+        def fn():
+            self.grad+=(1.0 if self.data>0 else alpha) * out.grad
         out.backfn=fn
         return out
     
